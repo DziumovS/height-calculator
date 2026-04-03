@@ -1,0 +1,229 @@
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.5rem 1.75rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.fixture-header {
+  position: relative;
+  z-index: 4;
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: max(0.35rem, env(safe-area-inset-top, 0px));
+  padding-bottom: 0.25rem;
+}
+
+.fixture-svg {
+  width: 4.75rem;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 4px 14px rgba(253, 224, 71, 0.4));
+}
+
+.light-cone {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(165vw, 52rem);
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(254, 252, 232, 0.2) 0%,
+    rgba(253, 224, 71, 0.09) 28%,
+    rgba(253, 224, 71, 0.04) 48%,
+    transparent 82%
+  );
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.warm-glow {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(95vw, 24rem);
+  height: min(42vh, 18rem);
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 75% 55% at 50% 8%,
+    rgba(253, 224, 71, 0.14),
+    transparent 72%
+  );
+}
+
+.scene {
+  position: relative;
+  flex: 1;
+  width: min(100%, 22rem);
+  max-width: 22rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  z-index: 2;
+  min-height: 0;
+  padding-top: clamp(1rem, 4vh, 2.5rem);
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.height-input,
+.height-result,
+.action-btn {
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: 0.875rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.height-input::selection,
+.action-btn::selection {
+  background: transparent;
+}
+
+.height-input {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(37, 37, 38, 0.92);
+  backdrop-filter: blur(10px);
+  color: #fafafa;
+  padding: 0 1.1rem;
+  outline: none;
+  box-shadow:
+    0 0 0 1px rgba(253, 224, 71, 0.05),
+    0 8px 28px rgba(0, 0, 0, 0.25);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.height-input::placeholder {
+  color: rgba(244, 244, 245, 0.42);
+}
+
+.height-input:focus {
+  border-color: rgba(253, 224, 71, 0.32);
+  box-shadow:
+    0 0 0 1px rgba(253, 224, 71, 0.16),
+    0 8px 32px rgba(253, 224, 71, 0.06);
+}
+
+.height-input:disabled {
+  opacity: 0.88;
+}
+
+.height-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(37, 37, 38, 0.95);
+  backdrop-filter: blur(10px);
+  color: #fafafa;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+  letter-spacing: 0.01em;
+}
+
+.action-btn {
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(
+    145deg,
+    rgba(253, 224, 71, 0.95) 0%,
+    rgba(250, 204, 21, 0.9) 100%
+  );
+  color: #18181b;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 8px 24px rgba(253, 224, 71, 0.18);
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease,
+    opacity 0.2s;
+}
+
+.action-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.action-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.action-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+  filter: grayscale(0.2);
+  box-shadow: none;
+}
+
+.action-btn.action-btn--calculating:disabled {
+  opacity: 1;
+  filter: none;
+  cursor: wait;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 6px 20px rgba(253, 224, 71, 0.12);
+}
+
+.math-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.math-particle {
+  position: absolute;
+  color: rgba(212, 212, 216, 0.52);
+  font-weight: 500;
+  font-family: "DM Sans", ui-serif, Georgia, serif;
+  white-space: nowrap;
+  animation-name: math-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.06);
+}
+
+@keyframes math-float {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    opacity: 0.62;
+    transform: translate(8px, -14px) rotate(6deg) scale(1.05);
+  }
+  50% {
+    opacity: 0.32;
+    transform: translate(-10px, 10px) rotate(-5deg) scale(0.95);
+  }
+  75% {
+    opacity: 0.5;
+    transform: translate(6px, 6px) rotate(3deg) scale(1.02);
+  }
+}
